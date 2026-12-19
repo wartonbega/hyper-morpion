@@ -13,11 +13,11 @@ window = pygame.display.set_mode(size=(540, 540), flags=0)
 # couleur de fond
 
 # nom de la fenetre
-pygame.display.set_caption("Simulation")
+pygame.display.set_caption("HyperMorpion")
 
 clock = pygame.time.Clock()
 
-g = game.Game()
+g = game.Game(bot=False)
 
 while True :
 

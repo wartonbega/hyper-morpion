@@ -6,20 +6,20 @@ import math
 import bot
 
 class Game:
-    def __init__(self):
+    def __init__(self, bot = False):
         self.terrain = terrain.field()
         self.player1 = "O"
         self.player2 = "X"
         self.p1_color = (60, 60, 255)
         self.p2_color = (255, 60, 60)
-        self.bot = True
+        self.bot = bot
         self.case_size = 60
         self.t = 0
 
     def playerColor(self):
         return self.p1_color if self.terrain.nextPlayer() == self.player1 else self.p2_color
 
-    def actualiser(self, window):
+    def actualiser(self, window: pygame.Surface):
         self.t += 0.1
         next_ter = self.terrain.nextTerrain()
         if self.terrain.checkBigVictory(self.player1):
@@ -42,6 +42,13 @@ class Game:
             p = pygame.Surface((self.case_size * 3 + 2, self.case_size*3 + 2))
             p.fill("yellow")
             window.blit(p, (((next_ter) % 3)*3*self.case_size - 1, ((next_ter) // 3)*3*self.case_size - 1))
+
+
+        interline_col = (125, 255, 181)
+        pygame.draw.line(window, interline_col, (0, 3*60 - 1), (600, 3*60 - 1), width=2)
+        pygame.draw.line(window, interline_col, (0, 6*60 - 1), (600, 6*60 - 1), width=2)
+        pygame.draw.line(window, interline_col, (3*60 - 1, 0), (3*60 - 1, 600), width=2)
+        pygame.draw.line(window, interline_col, (6*60 - 1, 0), (6*60 - 1, 600), width=2)
 
         xM, yM = pygame.mouse.get_pos()
         if 0 <= xM <= 570 and 0 <= yM <= 570:
@@ -100,6 +107,7 @@ class Game:
                     Bcol = ((i - 1) % 3) * self.case_size * \
                         3 + self.case_size * (y % 3) + 1
                     window.blit(p, (Bcol, Brow))
+
 
         if self.bot and self.terrain.nextPlayer() == self.player1:
             nt = self.terrain.nextTerrain()
